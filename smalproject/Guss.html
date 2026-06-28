@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input {
+      padding: 8px;
+      margin: 10px;
+      width: 150px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎲 Guess the Number Game</h2>
+  <p>I have chosen a number between <b>1 and 100</b>. Can you guess it?</p>
+
+  <input id="guess" type="number" placeholder="Enter your guess">
+  <button onclick="checkGuess()">Guess</button>
+
+  <p id="result"></p>
+  <p id="attempts"></p>
+
+  <script>
+    // Generate random number between 1 and 100
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+      let guess = parseInt(document.getElementById("guess").value);
+      attempts++;
+
+      if (isNaN(guess)) {
+        document.getElementById("result").innerText = "⚠ Please enter a number!";
+        return;
+      }
+
+      if (guess === secretNumber) {
+        document.getElementById("result").innerText = "🎉 Correct! The number was " + secretNumber;
+        document.getElementById("attempts").innerText = "You guessed it in " + attempts + " attempts!";
+      } else if (guess < secretNumber) {
+        document.getElementById("result").innerText = "📉 Too low! Try again.";
+      } else {
+        document.getElementById("result").innerText = "📈 Too high! Try again.";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>simple Calculator</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input{
+            padding : 8px;
+            margin: 5px;
+            width: 80px;
+            font-size: 16px;
+        }
+        button{
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #result{
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>simple calculator</h2>
+    <input type="number" placeholder ="first number" id="num1">
+    <input type="number" placeholder ="2nd number" id="num2">
+
+<br>
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">-</button>
+<button onclick="calculate('x')">x</button>
+<button onclick="calculate('/')">/</button>
+
+
+
+<p id="result"></p>
+
+
+
+
+<script>
+    function calculate(operator) {
+        let n1 = parseFloat(document.getElementById("num1").value);
+        let n2 = parseFloat(document.getElementById("num2").value);
+        let result;
+
+        if(isNaN(n1) || isNaN(n2)) {
+            result ="please enter both numbers";
+        } else{
+            if(operator === "+") 
+                result = n1 + n2;
+            if (operator === "-") 
+                result =n1 - n2;
+            if (operator === "x") 
+                    result = n1 * n2 ;
+            
+            if (operator === "/") 
+                    if ( n2 === 0) {
+                        result = " cannot divide by  zero";
+                    }else {
+                        result = n1 / n2;
+                    }
+            }
+            document.getElementById("result").innerText = "Result: " + result;
+    }
+</script>
+</body>
+</html>
